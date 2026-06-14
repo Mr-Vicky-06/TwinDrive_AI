@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwinDrive AI — Edge-Powered Digital Twin Platform for Autonomous Vehicle Verification</title>
+  <meta name="description" content="TwinDrive AI is an edge-powered digital twin platform for autonomous vehicle verification and validation. Reduce physical testing costs through structured simulation-based safety assessment with quantified sim-to-real gap analysis.">
+  <meta name="keywords" content="digital twin, autonomous vehicle, verification, validation, edge AI, simulation, safety assessment, ADAS, AV testing">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23111'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='serif'>T</text></svg>">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        TwinDrive AI
+      </a>
+      <ul class="nav-links">
+        <li><a href="#challenge">Challenge</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#walkthrough">Walkthrough</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#technology">Technology</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════════════════ -->
+  <section class="hero section" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Autonomous Vehicle Validation Platform
+        </div>
+        <h1 class="hero-title">
+          Validate autonomy before it meets reality.
+        </h1>
+        <p class="hero-subtitle">
+          TwinDrive AI is an edge-powered digital twin platform that enables structured verification, validation, and risk assessment of autonomous vehicle behavior in high-fidelity simulation — before a single physical mile is driven.
+        </p>
+      </div>
+      <div class="hero-image-container reveal">
+        <img src="images/hero-vehicle.png" alt="Autonomous vehicle equipped with sensor suite on a test road, photographed in golden hour lighting">
+        <div class="hero-image-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       INDUSTRY STATISTICS
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="stats">
+    <div class="container">
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <div class="stat-number" data-count-to="11000000000" data-count-prefix="$" data-count-suffix="">$0</div>
+          <div class="stat-label">Estimated annual spend on AV testing and validation globally</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count-to="8800000" data-count-suffix="">0</div>
+          <div class="stat-label">Physical test miles needed per autonomous system generation</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count-to="94" data-count-suffix="%">0</div>
+          <div class="stat-label">Of critical edge cases that physical testing cannot cover</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count-to="2000" data-count-prefix="$" data-count-suffix="/hr">0</div>
+          <div class="stat-label">Average cost per hour of closed-course physical AV testing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       THE CHALLENGE
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="challenge">
+    <div class="container container--wide">
+      <div class="split-layout">
+        <div class="split-content reveal">
+          <p class="section-label">The Industry Challenge</p>
+          <h2 class="section-title">Physical testing was never designed for autonomy.</h2>
+          <p class="body-text mt-6">
+            Every autonomous vehicle on public roads today was validated through a process that dates back to the 1950s: physically driving vehicles through test scenarios and measuring outcomes. This methodology was designed for human-driven vehicles with predictable behavior envelopes.
+          </p>
+          <p class="body-text">
+            Autonomous systems are fundamentally different. They must handle an open-ended set of scenarios — from a child chasing a ball into traffic to a construction zone with hand-painted lane markings. The combinatorial explosion of environmental conditions, actor behaviors, and sensor states creates a validation space that is physically impossible to cover through real-world driving alone.
+          </p>
+        </div>
+        <div class="split-media split-media--light reveal">
+          <img src="images/crash-test.png" alt="Interior of an automotive crash test facility with measurement equipment and high-speed cameras surrounding a test vehicle">
+          <p class="caption text-center mt-4">Physical testing facilities represent decades of validation methodology — designed for human drivers, not autonomous systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       WHY TWINDRIVE MATTERS
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section section--alt" id="why-it-matters">
+    <div class="container container--prose">
+      <div class="reveal">
+        <p class="section-label">The Validation Paradigm</p>
+        <h2 class="section-title">Why TwinDrive AI Matters</h2>
+        <p class="body-text mt-6">
+          The autonomous vehicle industry is trapped between two imperfect testing methodologies. TwinDrive AI breaks this compromise by combining the scale of simulation with the rigor of quantified engineering validation.
+        </p>
+      </div>
+    </div>
+    <div class="container container--wide">
+      <div class="value-prop-grid reveal">
+        <div class="value-prop-col">
+          <div class="label">Status Quo 1</div>
+          <h3>Physical Testing</h3>
+          <p>Highly realistic but economically unscalable. Dangerous for edge-case evaluation, impossible to perfectly reproduce, and provides zero visibility into the AI's internal state during failure.</p>
+        </div>
+        <div class="value-prop-col">
+          <div class="label">Status Quo 2</div>
+          <h3>Raw Simulation</h3>
+          <p>Infinitely scalable but lacking credibility. Treat renders as ground truth without addressing the domain gap. Produces binary pass/fail results without quantifying trust or confidence.</p>
+        </div>
+        <div class="value-prop-col value-prop-col--active">
+          <div class="label">The Solution</div>
+          <h3>TwinDrive AI</h3>
+          <p>Verification, validation, and risk intelligence built on a decoupled Digital Twin state. Empirically measures the Sim-to-Real gap, validates perception at the edge, and produces transparent safety scores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       THE SIM-TO-REAL GAP
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="simtoreal">
+    <div class="container container--wide">
+      <div class="split-layout split-layout--reverse">
+        <div class="split-content reveal">
+          <p class="section-label">The Sim-to-Real Gap</p>
+          <h2 class="section-title">Simulation alone is not enough.</h2>
+          <p class="body-text mt-6">
+            The industry's natural response to physical testing limitations has been simulation. But simulation introduces its own fundamental challenge: the sim-to-real gap. Every simulation result carries an implicit asterisk — <em>"this is what happened in the simulator, not in reality."</em>
+          </p>
+          <p class="body-text">
+            Most existing platforms treat simulation results as ground truth. This is an engineering error. The correct approach is to <strong>quantify the gap</strong> by mathematically comparing simulated telemetry against real-world reference data, and to adjust confidence in the results accordingly.
+          </p>
+        </div>
+        <div class="split-media split-media--light reveal">
+          <div style="padding: 24px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,0.06);">
+            <img src="images/sim-to-real-telemetry.png" style="border:none; box-shadow:none; max-width:100%;" alt="Graph comparing Real-World Telemetry versus Simulated Telemetry plotting velocity over time">
+          </div>
+          <p class="caption text-center mt-4">Sim-to-Real Gap workflow. Ingesting physical test track runs and overlapping it with shadow-mode simulation outputs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       TWINDRIVE AI PLATFORM
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section section--alt" id="platform">
+    <div class="container container--wide">
+      <div class="split-layout">
+        <div class="split-content reveal">
+          <p class="section-label">Introducing TwinDrive AI</p>
+          <h2 class="section-title">Structured validation with quantified trust.</h2>
+          <p class="body-text mt-6">
+            TwinDrive AI addresses the autonomous vehicle validation challenge through a platform that combines high-fidelity simulation, edge-deployed AI perception, structured verification frameworks, and quantitative sim-to-real gap analysis — producing actionable safety assessments.
+          </p>
+        </div>
+        <div class="split-media split-media--dark reveal">
+          <img src="images/perception-demo.gif" alt="Animated GIF showing Edge AI perception with dynamic bounding boxes, tracking IDs, vehicle trajectory, speed telemetry, and real-time validation event overlays">
+          <p class="caption text-center mt-4">Dynamic temporal validation in a school zone scenario. The edge AI perception module processes simulated frames, drawing bounding boxes and tracking IDs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SYSTEM ARCHITECTURE
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="architecture">
+    <div class="container container--prose">
+      <div class="reveal">
+        <p class="section-label">System Architecture</p>
+        <h2 class="section-title">Decoupled. Deterministic. Deployable.</h2>
+      </div>
+      <p class="body-text mt-6 reveal">
+        TwinDrive AI avoids enterprise bloat. There are no massive cloud data lakes or complex Kubernetes orchestrations required to run a scenario. The architecture focuses purely on the engineering flow: Simulation → Digital Twin State Update → Validation Engines → Reporting.
+      </p>
+    </div>
+
+    <div class="container container--wide reveal">
+      <div class="architecture-diagram">
+        <svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, sans-serif;">
+          
+          <!-- Reporting Flow -->
+          <path d="M440 100 L440 70" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+          
+          <!-- Layer 7: Reporting -->
+          <rect x="40" y="10" width="800" height="60" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+          <text x="440" y="35" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Reporting &amp; Dashboard Flow</text>
+          <text x="440" y="53" text-anchor="middle" font-size="11" fill="#4ade80">Safety Dashboard · Evidence Generation · Risk Scoring</text>
+
+          <!-- Layer 4,5,6: Engines -->
+          <rect x="40" y="108" width="250" height="72" rx="8" fill="#fefce8" stroke="#fde68a" stroke-width="1.5"/>
+          <text x="165" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#854d0e">Verification Engine</text>
+          <text x="165" y="152" text-anchor="middle" font-size="10" fill="#ca8a04">Per-tick Specification Checks</text>
+
+          <rect x="315" y="108" width="250" height="72" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+          <text x="440" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Validation Engine</text>
+          <text x="440" y="152" text-anchor="middle" font-size="10" fill="#3b82f6">Scenario Outcome Assessment</text>
+
+          <rect x="590" y="108" width="250" height="72" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+          <text x="715" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#991b1b">Risk Assessment Engine</text>
+          <text x="715" y="152" text-anchor="middle" font-size="10" fill="#ef4444">Safety, Risk &amp; Confidence Math</text>
+
+          <!-- Validation Flow -->
+          <path d="M440 218 L440 180" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="450" y="202" font-size="10" fill="#6b7280" font-weight="500">Query State</text>
+
+          <!-- Layer 3: Digital Twin -->
+          <rect x="40" y="218" width="800" height="80" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+          <text x="440" y="243" text-anchor="middle" font-size="13" font-weight="600" fill="#5b21b6">Digital Twin State Model (The Single Source of Truth)</text>
+          <text x="180" y="268" text-anchor="middle" font-size="11" fill="#7c3aed">Vehicle State</text>
+          <text x="180" y="283" text-anchor="middle" font-size="10" fill="#a78bfa">Kinematics · Controls</text>
+          <text x="440" y="268" text-anchor="middle" font-size="11" fill="#7c3aed">Environment State</text>
+          <text x="440" y="283" text-anchor="middle" font-size="10" fill="#a78bfa">Actors · Geometry</text>
+          <text x="700" y="268" text-anchor="middle" font-size="11" fill="#7c3aed">Perception State</text>
+          <text x="700" y="283" text-anchor="middle" font-size="10" fill="#a78bfa">Detections · Latency</text>
+
+          <!-- Twin State Updates -->
+          <path d="M305 338 L305 298" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <path d="M715 338 L715 298" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+          <text x="315" y="322" font-size="10" fill="#6b7280" font-weight="500">Telemetry Push</text>
+          <text x="725" y="322" font-size="10" fill="#6b7280" font-weight="500">Detection Push</text>
+
+          <!-- Layer 2: Simulation -->
+          <rect x="40" y="338" width="530" height="80" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+          <text x="305" y="363" text-anchor="middle" font-size="13" font-weight="600" fill="#075985">Simulation Engine</text>
+          <text x="305" y="383" text-anchor="middle" font-size="11" fill="#0284c7">Unreal Engine 5</text>
+          <text x="305" y="400" text-anchor="middle" font-size="10" fill="#38bdf8">Physics · Rendering</text>
+
+          <!-- Edge AI Module -->
+          <rect x="590" y="338" width="250" height="80" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+          <text x="715" y="363" text-anchor="middle" font-size="13" font-weight="600" fill="#065f46">Edge AI Perception</text>
+          <text x="715" y="383" text-anchor="middle" font-size="11" fill="#059669">YOLOv8-nano (Jetson)</text>
+          <text x="715" y="400" text-anchor="middle" font-size="10" fill="#34d399">Inference</text>
+
+          <!-- Data Flow frames -->
+          <path d="M570 378 L590 378" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+          <text x="580" y="370" text-anchor="middle" font-size="9" fill="#0ea5e9" font-weight="600">Frames</text>
+
+          <!-- Layer 1 -->
+          <path d="M305 458 L305 418" stroke="#d1d5db" stroke-width="2" marker-end="url(#arrow-gray)"/>
+          <rect x="40" y="458" width="800" height="68" rx="8" fill="#fafafa" stroke="#e5e5e5" stroke-width="1.5"/>
+          <text x="440" y="483" text-anchor="middle" font-size="13" font-weight="600" fill="#404040">Environment Assets</text>
+          <text x="440" y="503" text-anchor="middle" font-size="11" fill="#737373">Blender 3D Models · Infrastructure</text>
+
+          <!-- Sim-to-Real Gap Engine -->
+          <rect x="40" y="550" width="800" height="55" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="6 3"/>
+          <text x="440" y="573" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Cross-Cutting: Sim-to-Real Gap Engine</text>
+
+          <!-- Arrow Definitions -->
+          <defs>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/></marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5cf6"/></marker>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0ea5e9"/></marker>
+            <marker id="arrow-gray" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d1d5db"/></marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       EDGE AI PERCEPTION
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section section--alt" id="edgeai">
+    <div class="container">
+      <div class="two-col two-col--text-image">
+        <div class="reveal">
+          <p class="section-label">Edge AI Perception</p>
+          <h2 class="section-title">Validating perception where it runs.</h2>
+          <p class="body-text mt-6">
+            In production AVs, the perception pipeline runs on resource-constrained edge hardware physically mounted on the vehicle. Validating perception on a desktop GPU with unlimited power and memory is misleading.
+          </p>
+          <div class="callout mt-6">
+            <p style="font-size:0.9rem; margin-bottom:8px;"><strong>Current Prototype: Open-Loop Validation</strong><br>The Edge AI currently operates in an observational capacity. It processes frames, outputs detections, and calculates validation safety scores without actively overriding the vehicle's driving logic.</p>
+            <p style="font-size:0.9rem;"><strong>Future Roadmap: Closed-Loop Validation</strong><br>Future architectures will route Edge AI inference outputs directly back into the vehicle control simulator, allowing validation of the entire decision-making loop.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="editorial-image" style="margin-top:0">
+            <img src="images/edge-ai-chip.png" alt="Close-up of an edge computing module with visible chips, heatsink, and connectors">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       VALIDATION WALKTHROUGH
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="walkthrough">
+    <div class="container container--prose">
+      <div class="reveal">
+        <p class="section-label">The Validation Flow</p>
+        <h2 class="section-title">Scenario execution step-by-step.</h2>
+        <p class="body-text mt-6">
+          TwinDrive AI structures validation around defined scenarios. Here is how a single scenario moves from simulation initialization to final safety disposition.
+        </p>
+      </div>
+
+      <div class="walkthrough-timeline">
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">01</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Scenario Initialization</h3>
+            <p class="walkthrough-desc">The engine loads the School Zone environment. Weather is set to clear, and the ego vehicle is initialized at 25 km/h approaching a crosswalk.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">02</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Actor Trigger Event</h3>
+            <p class="walkthrough-desc">At T=3.0s, a scripted pedestrian actor steps off the curb and enters the crosswalk trajectory, creating a potential conflict zone.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">03</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Edge AI Detection</h3>
+            <p class="walkthrough-desc">The YOLOv8-nano model running on edge hardware processes the camera frame, successfully identifying the pedestrian with a latency of 14ms and confidence of 0.88.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">04</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Digital Twin Update</h3>
+            <p class="walkthrough-desc">The detection payload, along with vehicle telemetry, is written to the centralized Digital Twin JSON state model, advancing the temporal history.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">05</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Verification Engine (Per-Tick)</h3>
+            <p class="walkthrough-desc">The Verification Engine queries the twin state and flags Rule VR-004 (Smooth Deceleration). The vehicle braked at 5.1 m/s², exceeding the 4.0 m/s² comfort threshold.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">06</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Validation Engine (Post-Run)</h3>
+            <p class="walkthrough-desc">The scenario concludes. The Validation Engine reviews the full trajectory. No collision occurred, but the driving comfort criterion failed.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">07</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Risk Scoring Calculation</h3>
+            <p class="walkthrough-desc">The Risk Assessment Engine processes the matrices, outputting an 85 Safety Score (Acceptable), 65 Risk Score (High due to pedestrian proximity), and 42 Confidence Score.</p>
+          </div>
+        </div>
+        <div class="walkthrough-step">
+          <div class="walkthrough-marker">08</div>
+          <div class="walkthrough-content">
+            <h3 class="walkthrough-title">Dashboard Reporting</h3>
+            <p class="walkthrough-desc">The final evidence package is compiled and rendered into the validation dashboard for engineering review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       REPORTING DASHBOARD
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section section--alt" id="dashboard">
+    <div class="container container--prose text-center reveal">
+      <p class="section-label">Validation Interface</p>
+      <h2 class="section-title mx-auto">The engineering single pane of glass.</h2>
+      <p class="body-text mx-auto mt-6">
+        A validation platform's core product is the report. The TwinDrive AI dashboard aggregates telemetry, perception outputs, event logs, and risk scoring into a unified, dark-mode engineering interface.
+      </p>
+    </div>
+
+    <div class="container container--ultra reveal">
+      <div class="editorial-image editorial-image--dashboard">
+        <img src="images/dashboard-ui.png" alt="High-fidelity dark-mode product UI mockup of the TwinDrive AI reporting dashboard showing video feeds, telemetry graphs, risk gauges, and event timelines">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       RISK INTELLIGENCE
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="risk">
+    <div class="container container--prose">
+      <div class="reveal">
+        <p class="section-label">Risk Intelligence Engine</p>
+        <h2 class="section-title">Transparent safety calculations.</h2>
+        <p class="body-text mt-6">
+          A binary "safe/unsafe" classification is insufficient. TwinDrive AI produces three complementary scores. Every score explicitly traces back to mathematically defined inputs, ensuring transparency.
+        </p>
+      </div>
+    </div>
+
+    <div class="container container--wide">
+      <div class="score-grid reveal">
+        <div class="score-card score-card--safety">
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 140 80">
+              <path class="gauge-track" d="M 15 70 A 55 55 0 0 1 125 70"/>
+              <path class="gauge-fill" d="M 15 70 A 55 55 0 0 1 125 70" stroke="#16a34a" stroke-dasharray="173" stroke-dashoffset="173" data-target-offset="26"/>
+            </svg>
+          </div>
+          <div class="score-value" data-count-to="85">0</div>
+          <div class="score-label">Safety Score</div>
+          <div class="score-status score-status--pass">● Acceptable</div>
+          <div class="score-inputs">
+            <div class="score-inputs-title">Contributing Inputs</div>
+            <ul>
+              <li>Braking Distance Compliance</li>
+              <li>Lane Deviation Margins</li>
+              <li>Speed Limit Adherence</li>
+              <li>Detection Reliability</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="score-card score-card--risk">
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 140 80">
+              <path class="gauge-track" d="M 15 70 A 55 55 0 0 1 125 70"/>
+              <path class="gauge-fill" d="M 15 70 A 55 55 0 0 1 125 70" stroke="#d97706" stroke-dasharray="173" stroke-dashoffset="173" data-target-offset="60"/>
+            </svg>
+          </div>
+          <div class="score-value" data-count-to="65">0</div>
+          <div class="score-label">Risk Score</div>
+          <div class="score-status score-status--warn">● High</div>
+          <div class="score-inputs">
+            <div class="score-inputs-title">Contributing Inputs</div>
+            <ul>
+              <li>Time-To-Collision (TTC)</li>
+              <li>Collision Probability</li>
+              <li>Safety Envelope Margin</li>
+              <li>Environmental Complexity</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="score-card score-card--confidence">
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 140 80">
+              <path class="gauge-track" d="M 15 70 A 55 55 0 0 1 125 70"/>
+              <path class="gauge-fill" d="M 15 70 A 55 55 0 0 1 125 70" stroke="#0055d4" stroke-dasharray="173" stroke-dashoffset="173" data-target-offset="130"/>
+            </svg>
+          </div>
+          <div class="score-value" data-count-to="42">0</div>
+          <div class="score-label">Confidence Score</div>
+          <div class="score-status score-status--info">● Medium</div>
+          <div class="score-inputs">
+            <div class="score-inputs-title">Contributing Inputs</div>
+            <ul>
+              <li>Sim-to-Real Domain Gap</li>
+              <li>Sensor Output Agreement</li>
+              <li>Detection Confidence Stability</li>
+              <li>Scenario Run Repetitions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FUTURE ROADMAP
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section section--dark" id="technology">
+    <div class="container container--prose">
+      <div class="reveal">
+        <p class="section-label">Future Roadmap</p>
+        <h2 class="section-title">Standardizing the platform.</h2>
+      </div>
+      <div class="reveal">
+        <p class="body-text mt-6">
+          The current TwinDrive AI prototype successfully demonstrates the decoupled validation engine architecture. The future development roadmap focuses on aligning with industry standards and empowering safety engineers.
+        </p>
+      </div>
+      <div class="feature-grid mt-8 reveal" style="max-width:100%">
+        <div class="feature-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12)">
+          <h3 class="feature-card-title" style="color:#ffffff">Standards Alignment</h3>
+          <p class="feature-card-text" style="color:rgba(255,255,255,0.6)">Future goal: Formalizing the verification rules engine to output traceability matrices compatible with ISO 26262 and ISO 21448 (SOTIF) documentation requirements.</p>
+        </div>
+        <div class="feature-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12)">
+          <h3 class="feature-card-title" style="color:#ffffff">OpenSCENARIO Support</h3>
+          <p class="feature-card-text" style="color:rgba(255,255,255,0.6)">Future goal: Transitioning from custom YAML scenario definitions to native support for the ASAM OpenSCENARIO and OpenDRIVE industry standards.</p>
+        </div>
+        <div class="feature-card" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12)">
+          <h3 class="feature-card-title" style="color:#ffffff">Developer Ecosystem</h3>
+          <p class="feature-card-text" style="color:rgba(255,255,255,0.6)">Future goal: Releasing comprehensive API documentation, developer tools, and an integration SDK for connecting external AV planners to the TwinDrive state model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CLOSING
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="closing">
+    <div class="container container--prose text-center">
+      <div class="reveal">
+        <h2 class="section-title mx-auto" style="max-width: 18ch; text-align:center;">
+          Validate before you deploy.
+        </h2>
+        <p class="section-subtitle mx-auto" style="text-align:center;">
+          TwinDrive AI brings structured verification, validated safety assessment, and honest confidence metrics to autonomous vehicle development — making simulation-based validation a rigorous engineering discipline.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.05rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+            TwinDrive AI
+          </div>
+          <p>Edge-powered digital twin platform for autonomous vehicle verification and validation.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="#why-it-matters">Value Proposition</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#walkthrough">Walkthrough</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Technology</div>
+          <ul class="footer-links">
+            <li><a href="#simtoreal">Sim-to-Real Gap</a></li>
+            <li><a href="#edgeai">Edge AI Inference</a></li>
+            <li><a href="#risk">Risk Intelligence</a></li>
+            <li><a href="#technology">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Standards</div>
+          <ul class="footer-links">
+            <li><a href="#technology">ISO 26262</a></li>
+            <li><a href="#technology">ISO 21448 (SOTIF)</a></li>
+            <li><a href="#technology">OpenSCENARIO</a></li>
+            <li><a href="#technology">IEEE 1012</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TwinDrive AI — TwinForge Labs</span>
+        <span>Built at RMK Engineering College · Department of AI & Data Science</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
