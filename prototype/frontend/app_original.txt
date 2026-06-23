@@ -1,0 +1,73 @@
+Created At: 2026-06-18T03:57:33Z
+Completed At: 2026-06-18T03:57:34Z
+File Path: `file:///d:/Digital_Twin_Blog/prototype/frontend/src/App.tsx`
+Total Lines: 232
+Total Bytes: 12222
+Showing lines 1 to 232
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import { Canvas, useFrame, useThree } from '@react-three/fiber';
+2: import { Sky, OrbitControls } from '@react-three/drei';
+3: import { Suspense } from 'react';
+4: import { VehicleModel } from './scene/VehicleModel';
+5: import { PedestrianModel } from './scene/PedestrianModel';
+6: import { Environment } from './scene/Environment';
+7: import { DirectorCamera } from './scene/DirectorCamera';
+8: import { useSimulationStore, pushTwinState } from './store/useSimulationStore';
+9: import './index.css';
+10: import { useEffect } from 'react';
+11: 
+12: function CameraExposer() {
+13:   const { camera } = useThree();
+14:   useEffect(() => {
+15:     (window as any).camera = camera;
+16:   }, [camera]);
+17:   return null;
+18: }
+19: 
+20: function SimulationOrchestrator() {
+21:   useFrame(() => {
+22:     pushTwinState();
+23:     
+24:     // Director Camera Logic
+25:     const state = useSimulationStore.getState();
+26:     if (state.status === 'STOPPED' && state.cameraMode !== 'VERIFICATION') {
+27:       state.setCameraMode('VERIFICATION');
+28:     } else if (state.vehicleAccelerationMps2 < 0 && state.vehicleSpeedMps > 0 && state.cameraMode !== 'BRAKING' && state.cameraMode !== 'VERIFICATION') {
+29:       state.setCameraMode('BRAKING');
+30:     } else if (state.pedestrianDetected && state.vehicleAccelerationMps2 >= 0 && state.cameraMode === 'APPROACH') {
+31:       state.setCameraMode('DETECTION');
+32:     }
+33: 
+34:     // Timeline Logic
+35:     let newStage = state.timelineStage;
+36:     if (state.status === 'STOPPED') newStage = 'VERIFICATION';
+37:     else if (state.vehicleSpeedMps === 0 && 
+<truncated 9703 bytes>
+
+207:             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+208:               <div>
+209:                 <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Safety Score</div>
+210:                 <div style={{ fontSize: '32px', fontWeight: 'bold', color: useSimulationStore.getState().safetyScore === 100 ? '#22c55e' : '#ef4444' }}>{useSimulationStore.getState().safetyScore}<span style={{fontSize: '14px', color: '#64748b'}}>/100</span></div>
+211:               </div>
+212:               <div>
+213:                 <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Risk Score</div>
+214:                 <div style={{ fontSize: '32px', fontWeight: 'bold', color: useSimulationStore.getState().riskScore > 20 ? '#ef4444' : '#f59e0b' }}>{useSimulationStore.getState().riskScore}<span style={{fontSize: '14px', color: '#64748b'}}>/100</span></div>
+215:               </div>
+216:             </div>
+217:             
+218:             <div style={{ padding: '12px 15px', backgroundColor: useSimulationStore.getState().safetyScore === 100 ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+219:               <span style={{ fontSize: '13px', fontWeight: 600, color: '#e2e8f0' }}>Validation Decision:</span>
+220:               <span style={{ fontSize: '16px', fontWeight: 800, letterSpacing: '1px', color: useSimulationStore.getState().safetyScore === 100 ? '#22c55e' : '#ef4444' }}>
+221:                 {useSimulationStore.getState().safetyScore === 100 ? 'CERTIFIED SAFE' : 'UNSAFE'}
+222:               </span>
+223:             </div>
+224:           </div>
+225:         )}
+226:       </div>
+227:     </div>
+228:   );
+229: }
+230: 
+231: export default App;
+232: 
+The above content shows the entire, complete file contents of the requested file.

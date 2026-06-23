@@ -1,0 +1,90 @@
+Created At: 2026-06-18T03:08:28Z
+Completed At: 2026-06-18T03:08:28Z
+File Path: `file:///d:/Digital_Twin_Blog/prototype/frontend/src/scene/Environment.tsx`
+Total Lines: 105
+Total Bytes: 4108
+Showing lines 1 to 105
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import { useEffect, useRef } from 'react';
+2: import { useGLTF, useTexture, useHelper } from '@react-three/drei';
+3: import * as THREE from 'three';
+4: import { Trees, BusStop, StreetLamps } from './Props';
+5: 
+6: export function Environment() {
+7:   const { scene: building } = useGLTF('/models/active/Environment/school_building.glb');
+8:   const { scene: sign } = useGLTF('/models/active/Road Infrastructure/school_zone_sign.glb');
+9:   const { scene: trafficLight } = useGLTF('/models/active/Road Infrastructure/traffic_light.glb');
+10:   const { scene: busStop } = useGLTF('/models/active/Environment/bus_stop.glb');
+11:   const { scene: treeModel } = useGLTF('/models/active/Environment/tree.glb');
+12:   const { scene: streetLightModel } = useGLTF('/models/active/Road Infrastructure/street_light.glb');
+13:   const { scene: roadNetwork } = useGLTF('/models/active/Road Infrastructure/road_main.glb');
+14: 
+15:   const crosswalkTexture = useTexture('/textures/crosswalk.png');
+16:   crosswalkTexture.wrapS = THREE.RepeatWrapping;
+17:   crosswalkTexture.wrapT = THREE.RepeatWrapping;
+18:   crosswalkTexture.repeat.set(1, 1);
+19: 
+20:   // Enable shadows on imported models
+21:   useEffect(() => {
+22:     [building, sign, trafficLight].forEach((model) => {
+23:       model.traverse((child: any) => {
+24:         if (child.isMesh) {
+25:           child.castShadow = true;
+26:           child.receiveShadow = true;
+27:         }
+28:       });
+29:     });
+30:   }, [building, sign, trafficLight]);
+31: 
+32:   // Generate Tree Positions along the Z axis
+33:   const treePositions: [number
+<truncated 967 bytes>
+) => {
+59:     if (roadNetwork) {
+60:       const box = new THREE.Box3().setFromObject(roadNetwork);
+61:       const center = box.getCenter(new THREE.Vector3());
+62:       roadNetwork.position.x = -center.x;
+63:       roadNetwork.position.y = -center.y;
+64:       roadNetwork.position.z = -center.z;
+65:     }
+66:   }, [roadNetwork]);
+67: 
+68:   const roadRef = useRef<THREE.Group>(null);
+69:   // useHelper(roadRef as any, THREE.BoxHelper, 0xff0000); // Disabling helper for cleaner screenshot
+70: 
+71:   return (
+72:     <group>
+73:       {/* V2 Road Network */}
+74:       <group ref={roadRef}>
+75:         <primitive object={roadNetwork} scale={[0.01, 0.01, 0.01]} />
+76:       </group>
+77: 
+78:       {/* Crosswalk */}
+79:       <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, Math.PI / 2]}>
+80:         <planeGeometry args={[8, 16]} />
+81:         <meshStandardMaterial map={crosswalkTexture} transparent opacity={0.9} polygonOffset polygonOffsetFactor={-1} />
+82:       </mesh>
+83: 
+84:       {/* School Zone Sign (before crosswalk on approach from +Z) */}
+85:       <primitive object={sign} position={[-8, 0, 20]} scale={[0.3, 0.3, 0.3]} rotation={[0, 0, 0]} />
+86: 
+87:       {/* Bus Stop beside sidewalk */}
+88:       <primitive object={busStop} position={[-12, 0, -5]} rotation={[0, Math.PI / 2, 0]} />
+89: 
+90:       {/* School Building behind pedestrian area */}
+91:       <primitive object={building} position={[25, 0, 10]} scale={[20.0, 20.0, 20.0]} rotation={[0, -Math.PI / 2, 0]} />
+92: 
+93:       {/* Trees */}
+94:       {treePositions.map((pos, i) => (
+95:         <primitive key={`tree-${i}`} object={treeModel.clone()} position={pos} scale={[8.0, 8.0, 8.0]} />
+96:       ))}
+97:       
+98:       {/* Street Lamps */}
+99:       {lampPositions.map((pos, i) => (
+100:         <primitive key={`lamp-${i}`} object={streetLightModel.clone()} position={pos} scale={[0.01, 0.01, 0.01]} />
+101:       ))}
+102:     </group>
+103:   );
+104: }
+105: 
+The above content shows the entire, complete file contents of the requested file.

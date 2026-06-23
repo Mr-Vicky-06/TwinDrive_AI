@@ -1,0 +1,15 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  base: './', // Use relative paths for electron
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: {
+        app: './scenario_one.html'
+      }
+    }
+  }
+})
